@@ -1,7 +1,7 @@
 MRuby::Gem::Specification.new('mruby-scintilla-base') do |spec|
   spec.license = 'MIT'
   spec.authors = 'masahino'
-  spec.version = '5.6.7'
+  spec.version = '5.6.8'
   spec.add_dependency 'mruby-string-ext'
   spec.add_dependency 'mruby-metaprog'
   spec.add_test_dependency 'mruby-kernel-ext'
@@ -12,11 +12,11 @@ MRuby::Gem::Specification.new('mruby-scintilla-base') do |spec|
     @scintilla_download_configured = true
     require 'open-uri'
     require 'openssl'
-    scintilla_ver = '567'
-    lexilla_ver = '554'
+    scintilla_ver = '568'
+    lexilla_ver = '555'
     scintilla_url = "https://scintilla.org/scintilla#{scintilla_ver}.tgz"
     lexilla_url = "https://scintilla.org/lexilla#{lexilla_ver}.tgz"
-    scintilla_build_root = "#{build_dir}/scintilla/"
+    scintilla_build_root = "#{build_dir}/scintilla-#{scintilla_ver}-lexilla-#{lexilla_ver}/"
     scintilla_dir = "#{scintilla_build_root}/scintilla"
     lexilla_dir = "#{scintilla_build_root}/lexilla"
     scintilla_h = "#{scintilla_dir}/include/Scintilla.h"
@@ -73,7 +73,7 @@ MRuby::Gem::Specification.new('mruby-scintilla-base') do |spec|
   # Other scintilla-* gems that need to link lexilla should ask here rather
   # than hard-coding this gem's build layout.
   def spec.lexilla_archive
-    "#{build_dir}/scintilla/lexilla/bin/liblexilla.a"
+    "#{build_dir}/scintilla-568-lexilla-555/lexilla/bin/liblexilla.a"
   end
 
   spec.download_scintilla
