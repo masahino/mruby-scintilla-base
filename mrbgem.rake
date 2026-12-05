@@ -50,7 +50,7 @@ MRuby::Gem::Specification.new('mruby-scintilla-base') do |spec|
     file lexilla_a => lexilla_h do
       cxxflags = ''
       if RUBY_PLATFORM.downcase.include?('cygwin')
-        cxxflags = '--std=gnu++17'
+        cxxflags = '--std=gnu++20'
       end
       sh %{(cd #{lexilla_dir}/src && make -j4 CXX=#{build.cxx.command} AR=#{build.archiver.command} CXXFLAGS=#{cxxflags})}
     end
@@ -73,7 +73,7 @@ MRuby::Gem::Specification.new('mruby-scintilla-base') do |spec|
   # Other scintilla-* gems that need to link lexilla should ask here rather
   # than hard-coding this gem's build layout.
   def spec.lexilla_archive
-    "#{build_dir}/scintilla-568-lexilla-555/lexilla/bin/liblexilla.a"
+    "#{build_dir}/scintilla-570-lexilla-560/lexilla/bin/liblexilla.a"
   end
 
   spec.download_scintilla
